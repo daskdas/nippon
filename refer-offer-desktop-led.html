@@ -352,9 +352,7 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
     grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
     gap: clamp(24px, 2.8vw, 48px);
     align-items: start;
-    width: calc(100vw - 2 * clamp(16px, 2vw, 36px));
-    max-width: none;
-    margin-inline: calc((100% - (100vw - 2 * clamp(16px, 2vw, 36px))) / 2);
+    width: 100%;
   }
   #final-solution .showcase > * { grid-column: 1 / -1; min-width: 0; }
   #final-solution .showcase > .intro-pair {
@@ -570,7 +568,6 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
 #final-solution .offer-device-preview{width:100%;min-width:0}
 #final-solution .offer-device-footer{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:12px}
 #final-solution .offer-device-footer .offer-device-switch{margin:0 0 0 auto}
-#final-solution .offer-device-hints p{margin:0;font-size:.9rem}
 @media(min-width:701px){
   #final-solution .offer-device-preview .offer-desktop-pane{width:100%}
   #final-solution .offer-device-preview[data-device=mobile] .offer-phone-preview{width:100%}
@@ -612,11 +609,31 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
 #final-solution .recipient-scroll{height:var(--offer-preview-height);overflow:auto;border-radius:8px;scrollbar-color:#7d93a7 #26394a;background:#f0f1f3}
 #final-solution .recipient-scroll img{border-radius:0}
 #final-solution .recipient-controls{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
-#final-solution .recipient-controls p{margin:0;font-size:.9rem}
 .recipient-switch{display:flex;flex-wrap:wrap;gap:6px}
 .recipient-switch button{cursor:pointer;padding:4px 8px;min-height:32px;border-radius:4px;border:1px solid #a9bac980;background:transparent;color:#fbf2e9;font:500 .78rem/1.3 var(--sans)}
 .recipient-switch button[aria-pressed=true]{background:#eee3d7;color:#342f33;border-color:#eee3d7}
 .recipient-switch button:focus-visible,.recipient-scroll:focus-visible{outline:2px solid #eee3d7;outline-offset:3px}
+</style><style>
+#final-solution .preview-scroll-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  color: var(--muted);
+  font-size: .9rem;
+  cursor: pointer;
+}
+#final-solution .preview-scroll-toggle input { margin: 0; accent-color: #eee3d7; }
+#final-solution .offer-device-preview:not(:has(.preview-scroll-toggle input:checked)) :is(.offer-desktop-scroll,.offer-phone-scroll),
+#final-solution .recipient-journey:not(:has(.preview-scroll-toggle input:checked)) .recipient-scroll {
+  overflow: clip;
+}
+@media (max-width: 700px) {
+  #final-solution .offer-phone-scroll { max-height: min(48svh, 390px); }
+  #final-solution .recipient-journey { --offer-preview-height: min(48svh, 390px); }
+  #final-solution .offer-device-footer { display: none; }
+}
 </style></head><body id="top"><div class="scroll-nav" inert><header><a class="wordmark" href="front1.html" aria-label="Semir Ugljanin, home"><span class="semu-signature" aria-hidden="true">semu</span></a><nav aria-label="Scroll navigation"><a href="front1.html#work">Work</a><a href="about2.html">About</a></nav></header></div><a class="skip" href="#case">Skip to case study</a><header><a class="wordmark" href="front1.html" aria-label="Semir Ugljanin, home"><span class="semu-signature" aria-hidden="true">semu</span></a><nav aria-label="Main navigation"><a href="front1.html#work">Work</a><a href="about2.html">About</a></nav></header><main id="case" class="referral">
   <section class="opening" data-section="01" aria-labelledby="case-title">
     <figure class="evidence opening-media"><img src="referral-media/platform.png" alt="Three Saxo mobile screens showing the profile, referral offer and invitation QR code." width="1608" height="1206"></figure>
@@ -657,8 +674,9 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
   <button type="button" aria-pressed="true" data-image="profile-full-trader.png" data-alt="Invite a friend beside Help in the SaxoTrader mobile menu">Trader mobile</button>
   <button type="button" aria-pressed="false" data-image="profile-full-investor.png" data-alt="Invite a friend beneath the client details in SaxoInvestor mobile">Investor mobile</button>
 </div></figure><figure class="fv-promo"><figcaption>Portfolio page - Referral banner</figcaption><div><img src="referral-section-02/portfolio-banner-2.png" alt="Invite a Friend banner with its call to action"></div></figure></div></div></section><section class="showcase reverse-showcase"><div class="intro-pair"><h3 id="offer-and-share-preview">Review the offer and share</h3><p>On the dedicated referral page, clients can learn how the programme works and which rewards are available to them and their friends, whether in cash, commission credits or a combination of both. When commission credits are offered, a dedicated explanation clarifies what they are and how they can be used to cover trading fees.</p><p>On desktop, clients can copy their referral link or send it by email. On mobile, they can share the link through the native share sheet or display a QR code that a nearby friend can scan.</p></div><div class="offer-media offer-composition"><figure class="offer-device-preview" data-device="desktop">
+  <label class="preview-scroll-toggle"><input type="checkbox" aria-controls="offer-desktop-scroll offer-mobile-scroll"> Scroll inside preview</label>
   <div class="offer-platform-screens offer-wide-screens" id="offer-device-desktop">
-<div class="offer-desktop-pane">  <div class="offer-desktop-scroll" tabindex="0" role="region" aria-labelledby="offer-scroll-label">
+<div class="offer-desktop-pane">  <div class="offer-desktop-scroll" id="offer-desktop-scroll" tabindex="0" role="region" aria-label="Desktop referral design">
     <img src="referral-section-02/referral-offer-desktop-full.png" width="3456" height="4304" alt="Desktop referral design showing sharing controls, programme steps, rewards, commission credits, and frequently asked questions.">
   </div>  </div>
   <template id="archived-desktop-qr"><details class="offer-mobile-detail">
@@ -669,7 +687,7 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
   </div>
 </details></template>
 </div><div class="offer-phone-preview" id="offer-device-mobile">
-  <div class="offer-phone-scroll" tabindex="0" role="region" aria-labelledby="offer-scroll-label">
+  <div class="offer-phone-scroll" id="offer-mobile-scroll" tabindex="0" role="region" aria-label="Mobile referral design">
     <div class="mobile-referral-screen"><img src="referral-section-02/referral-offer-mobile-full.png" alt="Full mobile referral page showing sharing controls, programme steps, rewards, commission credit details and frequently asked questions.">
   <button type="button" class="mobile-qr-trigger" aria-label="Show QR code" aria-haspopup="dialog" aria-controls="mobile-qr-sheet"></button>
 </div>
@@ -682,13 +700,14 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
     <a href="https://msf.dk/stoet/" aria-label="Open the MSF Denmark donation page"><img src="referral-section-02/offer-mobile-donation-qr.png" alt="QR code for the MSF Denmark donation page"></a>
     <button class="mobile-qr-done">Done</button>
   </form>
-</dialog></div><div class="offer-device-footer"><div class="offer-device-hints"><p id="offer-scroll-label">Scroll to explore the design.</p></div><div class="offer-device-switch" role="group" aria-label="Referral design device">
+</dialog></div><div class="offer-device-footer"><div class="offer-device-switch" role="group" aria-label="Referral design device">
     <button type="button" data-device-choice="desktop" aria-pressed="true" aria-controls="offer-device-desktop">Desktop</button>
     <button type="button" data-device-choice="mobile" aria-pressed="false" aria-controls="offer-device-mobile">Mobile</button>
   </div></div><figcaption>The referral page across both devices</figcaption></figure></div></section>
 
 <section class="showcase"><div class="intro-pair"><h3 id="receive-invitation">Receive an invitation</h3><p>When a friend follows the referral link, they land on a dedicated referral landing page on Saxo Bank's website, where they can review the offer and begin opening an account.</p><p class="recipient-language">Danish market example. The screenshots are in Danish.</p></div>
 <div class="offer-media recipient-journey">
+  <label class="preview-scroll-toggle"><input type="checkbox" aria-controls="recipient-landing recipient-signup"> Scroll inside preview</label>
   <div class="recipient-stage">
     <div class="recipient-scroll" id="recipient-landing" tabindex="0" role="region" aria-label="Scrollable Danish referral landing page">
       <picture><source media="(max-width: 700px)" srcset="referral-section-02/recipient-dk-landing-mobile.png"><img src="referral-section-02/recipient-dk-landing-full.png" alt="Danish referral landing page showing the offer, how referrals work, FAQs, and a final sign-up section" loading="lazy"></picture>
@@ -698,7 +717,6 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
     </div>
   </div>
   <div class="recipient-controls">
-    <p>Scroll to explore the design.</p>
     <div class="recipient-switch" role="group" aria-label="Invitation steps">
       <button type="button" aria-pressed="true" aria-controls="recipient-landing">1. Referral landing page</button>
       <button type="button" aria-pressed="false" aria-controls="recipient-signup">2. Account opening</button>
