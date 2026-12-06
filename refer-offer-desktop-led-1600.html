@@ -93,7 +93,7 @@ h2 { font-size:clamp(42px,5vw,76px); line-height:1 }
   .contact-details {margin-top:28px}
 }
 
-:root { --frame: min(91%, 1392px); --rail: minmax(0, .86fr) minmax(0, 1.65fr); --column-gap: clamp(24px, 5vw, 88px); }
+:root { --frame: min(91%, 1600px); --rail: minmax(0, .86fr) minmax(0, 1.65fr); --column-gap: clamp(24px, 5vw, 88px); }
 .wrap, .hero > header, .scroll-nav header, .hero-copy { width: var(--frame); max-width: none; }
 .hero-copy { text-align: left; }
 .hero-copy h1 span + span { margin-left: clamp(0px, 8vw, 120px); }
@@ -352,9 +352,7 @@ body:has(#final-solution .dark-design-intro) { overflow-x: clip; }
     grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
     gap: clamp(24px, 2.8vw, 48px);
     align-items: start;
-    --showcase-width: min(calc(100vw - 2 * clamp(16px, 2vw, 36px)), 1600px);
-    width: var(--showcase-width);
-    margin-inline: calc((100% - var(--showcase-width)) / 2);
+    width: 100%;
   }
   #final-solution .showcase > * { grid-column: 1 / -1; min-width: 0; }
   #final-solution .showcase > .intro-pair {
